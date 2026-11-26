@@ -48,8 +48,46 @@ class AppDrawer extends StatelessWidget {
               );
             },
           ),
+          // ListTile(
+          //   leading: Icon(Icons.cloud_upload),
+          //   title: Text("Importar les receptes"),
+          //   onTap: importRecipes,
+          // ),
         ],
       ),
     );
   }
+
+  // Future<void> importRecipes() async {
+  //   final apiRepositori = ApiRecipeRepository();
+  //   final firestore = FirebaseFirestore.instance;
+  //   final categories = await apiRepositori.getCategories();
+
+  //   for (final category in categories) {
+  //     firestore
+  //         .collection('categories')
+  //         .doc(category.id)
+  //         .set(category.toJson());
+  //     final recipes = await apiRepositori.getRecipes('', category.id);
+  //     for (final recipe in recipes) {
+  //       final RecipeDetail detail = await apiRepositori.getRecipe(recipe.id);
+  //       var searchText = detail.title;
+  //       for (final ingredient in detail.ingredients) {
+  //         searchText += " ${ingredient.name}";
+  //       }
+  //       searchText = removeDiacritics(searchText.toLowerCase());
+  //       final List<String> words = searchText.split(' ');
+
+  //       firestore.collection('recipes').doc("${recipe.id}").set({
+  //         ...detail.toJson(),
+  //         'categoryId': category.id,
+  //         'thumbnailUrl': recipe.imageUrl,
+  //         'searchWords': words,
+  //       });
+  //       debugPrint('Importada receta: ${recipe.title}');
+  //     }
+  //   }
+
+  //   debugPrint("Importación finalizada");
+  // }
 }

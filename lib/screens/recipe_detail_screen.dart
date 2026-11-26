@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:receptari/models/recipe_detail.dart';
 import 'package:receptari/providers/favorites_provider.dart';
-import 'package:receptari/repositories/api_recipe_repository.dart';
+import 'package:receptari/repositories/firebase_recipe_repository.dart';
 import 'package:receptari/repositories/recipe_repository.dart';
 import 'package:receptari/styles/app_styles.dart';
 import 'package:receptari/widgets/cooking_timer.dart';
@@ -20,17 +20,17 @@ class RecipeDetailScreen extends StatefulWidget {
 }
 
 class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
-  late Future<RecipeDetail> recipeFuture;
-  final RecipeRepository recipeRepository = ApiRecipeRepository();
+  late Stream<RecipeDetail> recipeStream;
+  final RecipeRepository recipeRepository = FirebaseRecipeRepository();
 
   @override
   void initState() {
     super.initState();
-    recipeFuture = loadRecipeDetail();
+    recipeStream = loadRecipeDetail();
   }
 
-  Future<RecipeDetail> loadRecipeDetail() async {
-    return recipeRepository.getRecipe(widget.recipe.id);
+  Stream<RecipeDetail> loadRecipeDetail() {
+    return recipeRepository.watchRecipe(widget.recipe.id);
   }
 
   @override
@@ -53,8 +53,8 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
           ),
         ],
       ),
-      body: FutureBuilder(
-        future: recipeFuture,
+      body: StreamBuilder(
+        stream: recipeStream,
         builder: (context, snapshot) {
           if (snapshot.hasError) {
             return Center(child: Text("Error carregant la recepta"));
@@ -71,7 +71,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                 Stack(
                   children: [
                     Image.network(
-                      widget.recipe.imageUrl,
+                      recipeDetail.imageUrl,
                       height: 250,
                       width: .infinity,
                       fit: .cover,
@@ -95,7 +95,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                       right: 16,
                       bottom: 16,
                       child: Text(
-                        widget.recipe.title,
+                        recipeDetail.title,
                         style: AppStyles.mainTitle,
                       ),
                     ),
@@ -111,7 +111,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                           color: AppStyles.tagBackground,
                           borderRadius: .circular(16),
                         ),
-                        child: Text(widget.recipe.category),
+                        child: Text(recipeDetail.category),
                       ),
                     ),
                   ],
@@ -126,16 +126,16 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                         children: [
                           IconText(
                             icon: Icons.timer_outlined,
-                            text: '${widget.recipe.minutes} min',
+                            text: '${recipeDetail.minutes} min',
                           ),
                           IconText(
                             icon: Icons.people_outline,
-                            text: '${widget.recipe.servings} persones',
+                            text: '${recipeDetail.servings} persones',
                           ),
                         ],
                       ),
                       AppStyles.bigSeparator,
-                      CookingTimer(minutes: widget.recipe.minutes),
+                      CookingTimer(minutes: recipeDetail.minutes),
                       AppStyles.mediumSeparator,
                       Text("Ingredients", style: AppStyles.sectionTitle),
                       AppStyles.smallSeparator,

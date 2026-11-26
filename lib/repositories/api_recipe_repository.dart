@@ -49,4 +49,9 @@ class ApiRecipeRepository extends RecipeRepository {
     final body = await getBody('recipes/$i');
     return recipeDetailFromJson(body);
   }
+
+  @override
+  Stream<RecipeDetail> watchRecipe(int i) {
+    throw UnimplementedError();
+  }
 }

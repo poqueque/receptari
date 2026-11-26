@@ -3,7 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:receptari/models/category.dart';
 import 'package:receptari/models/recipe.dart';
 import 'package:receptari/providers/favorites_provider.dart';
-import 'package:receptari/repositories/api_recipe_repository.dart';
+import 'package:receptari/repositories/firebase_recipe_repository.dart';
 import 'package:receptari/repositories/recipe_repository.dart';
 import 'package:receptari/services/preferences.dart';
 import 'package:receptari/styles/app_styles.dart';
@@ -24,7 +24,7 @@ class _RecipeListScreenState extends State<RecipeListScreen> {
   bool isLoading = false;
   String? selectedCategory;
   late Future<List<Category>> categoriesFuture;
-  final RecipeRepository recipeRepository = ApiRecipeRepository();
+  final RecipeRepository recipeRepository = FirebaseRecipeRepository();
   final preferences = Preferences.instance;
 
   void clearSearch() async {
@@ -53,10 +53,7 @@ class _RecipeListScreenState extends State<RecipeListScreen> {
     isLoading = true;
     setState(() {});
     try {
-      apiRecipes = await recipeRepository.getRecipes(
-        query,
-        selectedCategory,
-      );
+      apiRecipes = await recipeRepository.getRecipes(query, selectedCategory);
     } catch (e, stackTrace) {
       if (!mounted) return;
       debugPrint(e.toString());
