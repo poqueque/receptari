@@ -54,4 +54,14 @@ class ApiRecipeRepository extends RecipeRepository {
   Stream<RecipeDetail> watchRecipe(int i) {
     throw UnimplementedError();
   }
+
+  @override
+  Future<List<Recipe>> getMyRecipes() {
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<void> addRecipe(RecipeDetail recipeDetail, String categoryId) {
+    throw UnimplementedError();
+  }
 }

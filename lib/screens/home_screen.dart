@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:receptari/providers/favorites_provider.dart';
 import 'package:receptari/screens/favorites_screen.dart';
+import 'package:receptari/screens/my_recipes_screen.dart';
 import 'package:receptari/screens/recipe_list_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -50,6 +51,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final screens = [
       RecipeListScreen(),
       FavoritesScreen(onClearFavorites: confirmClearFavorites),
+      MyRecipesScreen(),
     ];
     return PopScope(
       canPop: selectedIndex == 0,
@@ -72,6 +74,10 @@ class _HomeScreenState extends State<HomeScreen> {
             NavigationDestination(
               icon: Icon(Icons.favorite_border),
               label: "Favorites",
+            ),
+            NavigationDestination(
+              icon: Icon(Icons.menu_book_outlined),
+              label: "Les meves",
             ),
           ],
         ),

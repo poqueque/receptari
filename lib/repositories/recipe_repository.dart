@@ -7,4 +7,6 @@ abstract class RecipeRepository {
   Future<List<Category>> getCategories();
   Future<RecipeDetail> getRecipe(int i);
   Stream<RecipeDetail> watchRecipe(int i);
+  Future<List<Recipe>> getMyRecipes();
+  Future<void> addRecipe(RecipeDetail recipeDetail, String categoryId);
 }

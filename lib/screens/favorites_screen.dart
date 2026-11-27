@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:receptari/providers/favorites_provider.dart';
+import 'package:receptari/widgets/empty_state.dart';
 import 'package:receptari/widgets/recipe_grid.dart';
 
 class FavoritesScreen extends StatelessWidget {
@@ -25,7 +26,12 @@ class FavoritesScreen extends StatelessWidget {
         ],
       ),
       body: favorites.isEmpty
-          ? Center(child: Text("No tens cap favorit"))
+          ? Center(
+              child: EmptyState(
+                message: "No tens cap favorit",
+                icon: Icons.favorite_border,
+              ),
+            )
           : RecipeGrid(filteredRecipes: favorites.toList()),
     );
   }

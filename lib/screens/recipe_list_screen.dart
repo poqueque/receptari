@@ -8,6 +8,7 @@ import 'package:receptari/repositories/recipe_repository.dart';
 import 'package:receptari/services/preferences.dart';
 import 'package:receptari/styles/app_styles.dart';
 import 'package:receptari/widgets/app_drawer.dart';
+import 'package:receptari/widgets/empty_state.dart';
 import 'package:receptari/widgets/recipe_grid.dart';
 
 class RecipeListScreen extends StatefulWidget {
@@ -159,7 +160,12 @@ class _RecipeListScreenState extends State<RecipeListScreen> {
             child: isLoading
                 ? Center(child: CircularProgressIndicator())
                 : filteredRecipes.isEmpty
-                ? Center(child: Text("No s'han trobat receptes"))
+                ? Center(
+                    child: EmptyState(
+                      icon: Icons.restaurant,
+                      message: "No s'han trobat receptes",
+                    ),
+                  )
                 : RecipeGrid(filteredRecipes: filteredRecipes),
           ),
         ],

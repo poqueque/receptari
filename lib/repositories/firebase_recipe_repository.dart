@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:diacritic/diacritic.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:receptari/models/category.dart';
 import 'package:receptari/models/recipe.dart';
 import 'package:receptari/models/recipe_detail.dart';
@@ -26,14 +27,14 @@ class FirebaseRecipeRepository extends RecipeRepository {
   @override
   Future<List<Recipe>> getRecipes(String query, String? category) async {
     Query<Map<String, dynamic>> reference = firestore.collection('recipes');
-    if (category != null){
+    if (category != null) {
       reference = reference.where('categoryId', isEqualTo: category);
     }
-    if (query.isNotEmpty){
+    if (query.isNotEmpty) {
       final words = removeDiacritics(query.toLowerCase()).split(" ");
       reference = reference.where('searchWords', arrayContainsAny: words);
     }
-   
+
     return toRecipes(await reference.get());
   }
 
@@ -53,5 +54,32 @@ class FirebaseRecipeRepository extends RecipeRepository {
   Stream<RecipeDetail> watchRecipe(int i) {
     final snapshots = firestore.collection('recipes').doc('$i').snapshots();
     return snapshots.map((snapshot) => RecipeDetail.fromJson(snapshot.data()!));
+  }
+
+  @override
+  Future<List<Recipe>> getMyRecipes() async {
+    final userId = FirebaseAuth.instance.currentUser!.uid;
+    Query<Map<String, dynamic>> reference = firestore
+        .collection('recipes')
+        .where('userId', isEqualTo: userId);
+    return toRecipes(await reference.get());
+  }
+
+  @override
+  Future<void> addRecipe(RecipeDetail recipeDetail, String categoryId) async {
+    var searchText = recipeDetail.title;
+    for (final ingredient in recipeDetail.ingredients) {
+      searchText += " ${ingredient.name}";
+    }
+    searchText = removeDiacritics(searchText.toLowerCase());
+    final List<String> words = searchText.split(' ');
+
+    await firestore.collection('recipes').doc("${recipeDetail.id}").set({
+      ...recipeDetail.toJson(),
+      'searchWords': words,
+      'categoryId': categoryId,
+      'thumbnailUrl': recipeDetail.imageUrl,
+      'userId': FirebaseAuth.instance.currentUser!.uid,
+    });
   }
 }
