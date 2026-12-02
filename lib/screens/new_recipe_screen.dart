@@ -1,7 +1,9 @@
+import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:receptari/models/category.dart';
 import 'package:receptari/models/ingredient.dart';
 import 'package:receptari/models/recipe_detail.dart';
@@ -30,6 +32,7 @@ class _NewRecipeScreenState extends State<NewRecipeScreen> {
   List<String> steps = [];
   bool isSaving = false;
   bool modified = false;
+  XFile? photo;
 
   @override
   void initState() {
@@ -61,6 +64,13 @@ class _NewRecipeScreenState extends State<NewRecipeScreen> {
               child: Column(
                 spacing: 8,
                 children: [
+                  OutlinedButton.icon(
+                    onPressed: pickPhoto,
+                    icon: Icon(Icons.camera),
+                    label: Text("Escollir una foto"),
+                  ),
+                  if (photo != null)
+                    Image.file(File(photo!.path), height: 200, fit: .cover),
                   TextFormField(
                     decoration: InputDecoration(labelText: "Títol"),
                     textCapitalization: .sentences,
@@ -229,21 +239,28 @@ class _NewRecipeScreenState extends State<NewRecipeScreen> {
         "$title - $description - $minutes - $servings "
         "- $ingredients - $steps",
       );
-      final RecipeDetail recipeDetail = RecipeDetail(
-        id: Random().nextInt(0xFFFFFFFF),
-        title: title,
-        description: description,
-        imageUrl: selectedCategory?.imageUrl ?? "",
-        category: selectedCategory?.name ?? "",
-        minutes: minutes,
-        servings: servings,
-        ingredients: [
-          for (final ingredient in ingredients)
-            Ingredient(quantity: null, unit: null, name: ingredient),
-        ],
-        steps: steps,
-      );
       try {
+        final id = Random().nextInt(0xFFFFFFFF);
+        var imageUrl = selectedCategory?.imageUrl ?? "";
+        if (photo != null) {
+          imageUrl = await recipeRepository.uploadPhoto(photo!.path, id);
+        }
+
+        final RecipeDetail recipeDetail = RecipeDetail(
+          id: id,
+          title: title,
+          description: description,
+          imageUrl: imageUrl,
+          category: selectedCategory?.name ?? "",
+          minutes: minutes,
+          servings: servings,
+          ingredients: [
+            for (final ingredient in ingredients)
+              Ingredient(quantity: null, unit: null, name: ingredient),
+          ],
+          steps: steps,
+        );
+
         await recipeRepository.addRecipe(
           recipeDetail,
           selectedCategory?.id ?? "",
@@ -294,5 +311,16 @@ class _NewRecipeScreenState extends State<NewRecipeScreen> {
       if (!mounted) return;
       Navigator.pop(context);
     }
+  }
+
+  Future<void> pickPhoto() async {
+    final XFile? pickedPhoto = await ImagePicker().pickImage(
+      source: .gallery,
+      maxWidth: 1200,
+      imageQuality: 80,
+    );
+    if (pickedPhoto == null) return;
+    photo = pickedPhoto;
+    setState(() {});
   }
 }

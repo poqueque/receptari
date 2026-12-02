@@ -11,15 +11,21 @@ dependencies:
   diacritic: ^0.1.6
   firebase_auth: ^6.7.0
   firebase_core: ^4.15.0
+  firebase_storage: ^13.6.0
   firebase_ui_auth: ^3.1.1
   flutter:
     sdk: flutter
+  flutter_local_notifications: ^22.3.3
   google_fonts: ^9.0.0
   hive_ce: ^2.23.3
   hive_ce_flutter: ^2.5.0
   http: ^1.6.0
+  image_picker: ^1.2.4
   provider: ^6.1.5+1
+  share_plus: ^13.3.1
   shared_preferences: ^2.5.6
+  timezone: ^0.11.2
+  url_launcher: ^6.3.3
 
 dev_dependencies:
   flutter_lints: ^6.0.0

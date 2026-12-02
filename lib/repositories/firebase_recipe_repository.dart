@@ -1,6 +1,9 @@
+import 'dart:io';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:diacritic/diacritic.dart';
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:firebase_storage/firebase_storage.dart';
 import 'package:receptari/models/category.dart';
 import 'package:receptari/models/recipe.dart';
 import 'package:receptari/models/recipe_detail.dart';
@@ -81,5 +84,13 @@ class FirebaseRecipeRepository extends RecipeRepository {
       'thumbnailUrl': recipeDetail.imageUrl,
       'userId': FirebaseAuth.instance.currentUser!.uid,
     });
+  }
+
+  @override
+  Future<String> uploadPhoto(String path, int recipeId) async {
+    final userId = FirebaseAuth.instance.currentUser!.uid;
+    final ref = FirebaseStorage.instance.ref('photos/$userId/$recipeId.jpg');
+    await ref.putFile(File(path));
+    return ref.getDownloadURL();
   }
 }

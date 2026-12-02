@@ -9,4 +9,5 @@ abstract class RecipeRepository {
   Stream<RecipeDetail> watchRecipe(int i);
   Future<List<Recipe>> getMyRecipes();
   Future<void> addRecipe(RecipeDetail recipeDetail, String categoryId);
+  Future<String> uploadPhoto(String path, int recipeId);
 }

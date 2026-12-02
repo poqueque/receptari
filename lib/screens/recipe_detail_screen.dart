@@ -7,6 +7,8 @@ import 'package:receptari/repositories/recipe_repository.dart';
 import 'package:receptari/styles/app_styles.dart';
 import 'package:receptari/widgets/cooking_timer.dart';
 import 'package:receptari/widgets/icon_text.dart';
+import 'package:share_plus/share_plus.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../models/recipe.dart';
 
@@ -134,8 +136,32 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                           ),
                         ],
                       ),
+                      AppStyles.mediumSeparator,
+                      Row(
+                        mainAxisAlignment: .center,
+                        children: [
+                          OutlinedButton.icon(
+                            onPressed: () {
+                              shareRecipe(recipeDetail);
+                            },
+                            icon: Icon(Icons.share),
+                            label: Text("Compartir"),
+                          ),
+                          AppStyles.smallSeparator,
+                          OutlinedButton.icon(
+                            onPressed: () {
+                              openVideos(recipeDetail);
+                            },
+                            icon: Icon(Icons.play_circle_outlined),
+                            label: Text("Vídeos"),
+                          ),
+                        ],
+                      ),
                       AppStyles.bigSeparator,
-                      CookingTimer(minutes: recipeDetail.minutes),
+                      CookingTimer(
+                        minutes: recipeDetail.minutes,
+                        title: recipeDetail.title,
+                      ),
                       AppStyles.mediumSeparator,
                       Text("Ingredients", style: AppStyles.sectionTitle),
                       AppStyles.smallSeparator,
@@ -155,5 +181,26 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
         },
       ),
     );
+  }
+
+  void shareRecipe(RecipeDetail recipeDetail) {
+    var text =
+        "${recipeDetail.title}\n\n"
+        "Ingredients:\n";
+    for (final ingredient in recipeDetail.ingredients) {
+      text += "· ${ingredient.toString()}\n";
+    }
+    text += "\nPreparació:\n";
+    for (var i = 0; i < recipeDetail.steps.length; i++) {
+      text += "${i + 1}. ${recipeDetail.steps[i]}\n";
+    }
+    SharePlus.instance.share(ShareParams(text: text));
+  }
+
+  void openVideos(RecipeDetail recipeDetail) {
+    final url = Uri.https('www.youtube.com', '/results', {
+      'search_query': 'recepta ${recipeDetail.title}',
+    });
+    launchUrl(url, mode: .externalApplication);
   }
 }

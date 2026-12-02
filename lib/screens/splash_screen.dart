@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 import 'package:receptari/firebase_options.dart';
 import 'package:receptari/providers/favorites_provider.dart';
 import 'package:receptari/screens/home_screen.dart';
+import 'package:receptari/services/notifications.dart';
 import 'package:receptari/services/preferences.dart';
 import 'package:receptari/styles/app_styles.dart';
 
@@ -62,6 +63,7 @@ class _SplashScreenState extends State<SplashScreen> {
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
     );
+    await NotificationService.instance.init();
     if (!mounted) return;
     //Miramos si el usario está loginado
     if (FirebaseAuth.instance.currentUser == null) {
