@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:receptari/l10n/app_localizations.dart';
 import 'package:receptari/providers/favorites_provider.dart';
 import 'package:receptari/screens/favorites_screen.dart';
 import 'package:receptari/screens/my_recipes_screen.dart';
@@ -48,6 +49,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     final screens = [
       RecipeListScreen(),
       FavoritesScreen(onClearFavorites: confirmClearFavorites),
@@ -70,14 +72,14 @@ class _HomeScreenState extends State<HomeScreen> {
             setState(() {});
           },
           destinations: [
-            NavigationDestination(icon: Icon(Icons.restaurant), label: "Totes"),
+            NavigationDestination(icon: Icon(Icons.restaurant), label: l.all),
             NavigationDestination(
               icon: Icon(Icons.favorite_border),
-              label: "Favorites",
+              label: l.favorites,
             ),
             NavigationDestination(
               icon: Icon(Icons.menu_book_outlined),
-              label: "Les meves",
+              label: l.mine,
             ),
           ],
         ),

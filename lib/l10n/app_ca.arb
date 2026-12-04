@@ -1,0 +1,40 @@
+{
+    "@@locale": "ca",
+    "all": "Totes",
+    "@all": {
+        "description": "Pestanya amb totes les receptes"
+    },
+    "favorites": "Favorites",
+    "mine": "Les meves",
+    "@mine": {
+        "description": "Pestanya amb les receptes que ha creat l'usuari"
+    },
+    "addFavorite": "Afegir a les favorites",
+    "removeFavorite": "Treure de les favorites",
+    "recipeLoadError": "No s'ha pogut carregar la recepta",
+    "share": "Compartir",
+    "videos": "Vídeos",
+    "ingredients": "Ingredients",
+    "preparation": "Preparació",
+    "duration": "{minutes} min",
+    "@duration": {
+        "placeholders": {
+            "minutes": {
+                "type": "int"
+            }
+        }
+    },
+    "servings": "{count, plural, =1{1 persona} other{{count} persones}}",
+    "@servings": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "language": "Idioma",
+    "systemLanguage": "Idioma del sistema",
+    "about": "Sobre el Receptari",
+    "signOut": "Tancar la sessió",
+    "recipesLoadError": "No s'han pogut carregar les receptes"
+}

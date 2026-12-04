@@ -2,7 +2,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
+import 'package:receptari/l10n/app_localizations.dart';
 import 'package:receptari/providers/favorites_provider.dart';
+import 'package:receptari/providers/language_provider.dart';
 import 'package:receptari/screens/splash_screen.dart';
 import 'package:receptari/styles/app_styles.dart';
 
@@ -17,8 +19,15 @@ void main() {
   }
   WidgetsFlutterBinding.ensureInitialized();
   runApp(
-    ChangeNotifierProvider(
-      create: (BuildContext context) => FavoritesProvider(),
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(
+          create: (BuildContext context) => FavoritesProvider(),
+        ),
+        ChangeNotifierProvider(
+          create: (BuildContext context) => LanguageProvider(),
+        ),
+      ],
       child: const RecipeApp(),
     ),
   );
@@ -29,6 +38,7 @@ class RecipeApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final language = context.watch<LanguageProvider>().language;
     return MaterialApp(
       theme: ThemeData(
         fontFamily: GoogleFonts.lexend().fontFamily,
@@ -37,6 +47,9 @@ class RecipeApp extends StatelessWidget {
           foregroundColor: AppStyles.onPrimary,
         ),
       ),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      locale: language == null ? null : Locale(language),
       home: SplashScreen(),
     );
   }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:receptari/l10n/app_localizations.dart';
 import 'package:receptari/models/recipe_detail.dart';
 import 'package:receptari/providers/favorites_provider.dart';
 import 'package:receptari/repositories/firebase_recipe_repository.dart';
@@ -37,6 +38,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     final isFavorite = context.watch<FavoritesProvider>().favorites.contains(
       widget.recipe,
     );
@@ -46,7 +48,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
         title: Text("Receptari"),
         actions: [
           IconButton(
-            tooltip: isFavorite ? "Treure de favorites" : "Afegir a favorites",
+            tooltip: isFavorite ? l.removeFavorite : l.addFavorite,
             onPressed: () {
               context.read<FavoritesProvider>().toggleFavorite(widget.recipe);
               setState(() {});
@@ -59,7 +61,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
         stream: recipeStream,
         builder: (context, snapshot) {
           if (snapshot.hasError) {
-            return Center(child: Text("Error carregant la recepta"));
+            return Center(child: Text(l.recipeLoadError));
           }
           if (!snapshot.hasData) {
             return Center(child: CircularProgressIndicator());
@@ -128,11 +130,11 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                         children: [
                           IconText(
                             icon: Icons.timer_outlined,
-                            text: '${recipeDetail.minutes} min',
+                            text: l.duration(recipeDetail.minutes),
                           ),
                           IconText(
                             icon: Icons.people_outline,
-                            text: '${recipeDetail.servings} persones',
+                            text: l.servings(recipeDetail.servings),
                           ),
                         ],
                       ),
@@ -145,7 +147,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                               shareRecipe(recipeDetail);
                             },
                             icon: Icon(Icons.share),
-                            label: Text("Compartir"),
+                            label: Text(l.share),
                           ),
                           AppStyles.smallSeparator,
                           OutlinedButton.icon(
@@ -153,7 +155,7 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                               openVideos(recipeDetail);
                             },
                             icon: Icon(Icons.play_circle_outlined),
-                            label: Text("Vídeos"),
+                            label: Text(l.videos),
                           ),
                         ],
                       ),
@@ -163,12 +165,12 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
                         title: recipeDetail.title,
                       ),
                       AppStyles.mediumSeparator,
-                      Text("Ingredients", style: AppStyles.sectionTitle),
+                      Text(l.ingredients, style: AppStyles.sectionTitle),
                       AppStyles.smallSeparator,
                       for (final ingredient in recipeDetail.ingredients)
                         Text(ingredient.toString()),
                       AppStyles.mediumSeparator,
-                      Text("Preparació", style: AppStyles.sectionTitle),
+                      Text(l.preparation, style: AppStyles.sectionTitle),
                       AppStyles.smallSeparator,
                       for (var i = 0; i < recipeDetail.steps.length; i++)
                         Text("${i + 1}. ${recipeDetail.steps[i]}"),
@@ -184,13 +186,14 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
   }
 
   void shareRecipe(RecipeDetail recipeDetail) {
+    final l = AppLocalizations.of(context);
     var text =
         "${recipeDetail.title}\n\n"
-        "Ingredients:\n";
+        "${l.ingredients}:\n";
     for (final ingredient in recipeDetail.ingredients) {
       text += "· ${ingredient.toString()}\n";
     }
-    text += "\nPreparació:\n";
+    text += "\n${l.preparation}:\n";
     for (var i = 0; i < recipeDetail.steps.length; i++) {
       text += "${i + 1}. ${recipeDetail.steps[i]}\n";
     }

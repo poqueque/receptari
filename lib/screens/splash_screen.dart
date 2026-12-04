@@ -6,6 +6,7 @@ import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:provider/provider.dart';
 import 'package:receptari/firebase_options.dart';
 import 'package:receptari/providers/favorites_provider.dart';
+import 'package:receptari/providers/language_provider.dart';
 import 'package:receptari/screens/home_screen.dart';
 import 'package:receptari/services/notifications.dart';
 import 'package:receptari/services/preferences.dart';
@@ -49,6 +50,8 @@ class _SplashScreenState extends State<SplashScreen> {
 
   Future<void> init() async {
     await Preferences.instance.init();
+    if (!mounted) return;
+    context.read<LanguageProvider>().init();
     status = "Inicialitzant base de dades...";
     setState(() {});
     await Hive.initFlutter();

@@ -1,0 +1,20 @@
+{
+    "@@locale": "es",
+    "all": "Todas",
+    "favorites": "Favoritas",
+    "mine": "Mis recetas",
+    "addFavorite": "Añadir a favoritas",
+    "removeFavorite": "Quitar de favoritas",
+    "recipeLoadError": "No se ha podido cargar la receta",
+    "share": "Compartir",
+    "videos": "Vídeos",
+    "ingredients": "Ingredientes",
+    "preparation": "Preparación",
+    "duration": "{minutes} min",
+    "servings": "{count, plural, =1{1 persona} other{{count} personas}}",
+    "language": "Idioma",
+    "systemLanguage": "Idioma del sistema",
+    "about": "Acerca de Receptari",
+    "signOut": "Cerrar sesión",
+    "recipesLoadError": "No se han podido cargar las recetas"
+}

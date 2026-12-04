@@ -15,12 +15,22 @@ class Preferences {
   }
 
   String? get category => prefs.getString('category');
-  
-  set category(String? category){
-    if (category == null){
+
+  set category(String? category) {
+    if (category == null) {
       prefs.remove('category');
     } else {
       prefs.setString('category', category);
+    }
+  }
+
+  String? get language => prefs.getString('language');
+
+  set language(String? language) {
+    if (language == null) {
+      prefs.remove('language');
+    } else {
+      prefs.setString('language', language);
     }
   }
 }

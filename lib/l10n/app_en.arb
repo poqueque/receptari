@@ -1,0 +1,28 @@
+{
+    "@@locale": "en",
+    "all": "All",
+    "favorites": "Favorites",
+    "mine": "My Recipes",
+    "addFavorite": "Add to favorites",
+    "removeFavorite": "Remove from favorites",
+    "recipeLoadError": "The recipe couldn't be loaded",
+    "share": "Share",
+    "videos": "Videos",
+    "ingredients": "Ingredients",
+    "preparation": "Preparation",
+    "duration": "{minutes} min",
+    "servings": "{count, plural, =1{1 person} other{{count} people}}",
+    "favoriteRemoved": "Has tret {title} de les favorites",
+    "@favoriteRemoved": {
+        "placeholders": {
+            "title": {
+                "type": "String"
+            }
+        }
+    },
+    "language": "Language",
+    "systemLanguage": "System language",
+    "about": "About Receptari",
+    "signOut": "Sign out",
+    "recipesLoadError": "The recipe couldn't be loaded"
+}
