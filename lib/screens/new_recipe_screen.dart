@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:receptari/l10n/app_localizations.dart';
 import 'package:receptari/models/category.dart';
 import 'package:receptari/models/ingredient.dart';
 import 'package:receptari/models/recipe_detail.dart';
@@ -42,6 +43,7 @@ class _NewRecipeScreenState extends State<NewRecipeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     return PopScope(
       canPop: !modified,
       onPopInvokedWithResult: (didPop, result) {
@@ -50,7 +52,7 @@ class _NewRecipeScreenState extends State<NewRecipeScreen> {
         }
       },
       child: Scaffold(
-        appBar: AppBar(title: Text("Nova recepta")),
+        appBar: AppBar(title: Text(l.newRecipe)),
         body: SingleChildScrollView(
           child: Form(
             key: formkey,
@@ -67,7 +69,7 @@ class _NewRecipeScreenState extends State<NewRecipeScreen> {
                   OutlinedButton.icon(
                     onPressed: pickPhoto,
                     icon: Icon(Icons.camera),
-                    label: Text("Escollir una foto"),
+                    label: Text(l.pickPhoto),
                   ),
                   if (photo != null)
                     Image.file(File(photo!.path), height: 200, fit: .cover),
@@ -77,10 +79,10 @@ class _NewRecipeScreenState extends State<NewRecipeScreen> {
                     textInputAction: .next,
                     validator: (value) {
                       if (value == null || value.isEmpty) {
-                        return "Has d'introduïr un títol";
+                        return l.errorEmptyTitle;
                       }
                       if (value.length < 4) {
-                        return "Com a mínim ha de tenir 3 caracters";
+                        return l.errorShortTitle;
                       }
                       return null;
                     },
@@ -91,8 +93,9 @@ class _NewRecipeScreenState extends State<NewRecipeScreen> {
                   FutureBuilder(
                     future: categoriesFuture,
                     builder: (context, snapshot) {
+                      final l = AppLocalizations.of(context);
                       if (snapshot.hasError) {
-                        return Text("No s'han pogut carregar les categories");
+                        return Text(l.categoriesLoadError);
                       }
                       if (!snapshot.hasData) {
                         return LinearProgressIndicator();
@@ -111,7 +114,7 @@ class _NewRecipeScreenState extends State<NewRecipeScreen> {
                         },
                         validator: (value) {
                           if (value == null) {
-                            return "Has de seleccionar una categoria";
+                            return l.errorEmptyCategory;
                           }
                           return null;
                         },
@@ -119,7 +122,7 @@ class _NewRecipeScreenState extends State<NewRecipeScreen> {
                     },
                   ),
                   TextFormField(
-                    decoration: InputDecoration(labelText: "Descripció"),
+                    decoration: InputDecoration(labelText: l.description),
                     keyboardType: .multiline,
                     maxLines: null,
                     onSaved: (newValue) {
@@ -130,7 +133,7 @@ class _NewRecipeScreenState extends State<NewRecipeScreen> {
                     children: [
                       Expanded(
                         child: TextFormField(
-                          decoration: InputDecoration(labelText: "Minuts"),
+                          decoration: InputDecoration(labelText: l.minutes),
                           keyboardType: .number,
                           textInputAction: .next,
                           inputFormatters: [
@@ -139,10 +142,10 @@ class _NewRecipeScreenState extends State<NewRecipeScreen> {
                           validator: (value) {
                             final int? number = int.tryParse(value ?? '');
                             if (number == null) {
-                              return "Has d'introduïr un número";
+                              return l.errorNotNumber;
                             }
                             if (number < 1 || number > 600) {
-                              return "Entre 1 i 600";
+                              return l.errorBetween(1, 600);
                             }
                             return null;
                           },
@@ -155,7 +158,9 @@ class _NewRecipeScreenState extends State<NewRecipeScreen> {
                       AppStyles.mediumSeparator,
                       Expanded(
                         child: TextFormField(
-                          decoration: InputDecoration(labelText: "Racions"),
+                          decoration: InputDecoration(
+                            labelText: l.servingsTitle,
+                          ),
                           keyboardType: .number,
                           textInputAction: .next,
                           inputFormatters: [
@@ -164,10 +169,10 @@ class _NewRecipeScreenState extends State<NewRecipeScreen> {
                           validator: (value) {
                             final int? number = int.tryParse(value ?? '');
                             if (number == null) {
-                              return "Has d'introduïr un número";
+                              return l.errorNotNumber;
                             }
                             if (number < 1 || number > 20) {
-                              return "Entre 1 i 20";
+                              return l.errorBetween(1, 20);
                             }
                             return null;
                           },
@@ -181,14 +186,14 @@ class _NewRecipeScreenState extends State<NewRecipeScreen> {
                   ),
                   TextFormField(
                     decoration: InputDecoration(
-                      labelText: "Ingredients",
-                      helperText: "Un ingredient per línia",
+                      labelText: l.ingredients,
+                      helperText: l.helperIngredient,
                     ),
                     keyboardType: .multiline,
                     maxLines: null,
                     validator: (value) {
                       if (toLines(value ?? '').isEmpty) {
-                        return "Has d'introduïr al menys un ingredient";
+                        return l.errorEmptyIngredients;
                       }
                       return null;
                     },
@@ -199,15 +204,15 @@ class _NewRecipeScreenState extends State<NewRecipeScreen> {
 
                   TextFormField(
                     decoration: InputDecoration(
-                      labelText: "Preparació",
-                      helperText: "Un pas a cada línia",
+                      labelText: l.preparation,
+                      helperText: l.helperStep,
                     ),
                     keyboardType: .multiline,
                     textCapitalization: .sentences,
                     maxLines: null,
                     validator: (value) {
                       if (toLines(value ?? '').isEmpty) {
-                        return "Has d'introduïr al menys un pas";
+                        return l.errorEmptySteps;
                       }
                       return null;
                     },
@@ -220,7 +225,7 @@ class _NewRecipeScreenState extends State<NewRecipeScreen> {
                     onPressed: isSaving ? null : save,
                     child: isSaving
                         ? CircularProgressIndicator()
-                        : Text("Guardar"),
+                        : Text(l.save),
                   ),
                 ],
               ),
@@ -232,6 +237,7 @@ class _NewRecipeScreenState extends State<NewRecipeScreen> {
   }
 
   Future<void> save() async {
+    final l = AppLocalizations.of(context);
     isSaving = true;
     if (formkey.currentState!.validate()) {
       formkey.currentState!.save();
@@ -267,11 +273,11 @@ class _NewRecipeScreenState extends State<NewRecipeScreen> {
         );
         if (!mounted) return;
         ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text("Recepta guardada")));
+            .showSnackBar(SnackBar(content: Text(l.recipeSaved)));
         Navigator.pop(context, true);
       } catch (e) {
         ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text("Error guardant la recepta")));
+            .showSnackBar(SnackBar(content: Text(l.errorSavingRecipe)));
       }
     }
     isSaving = false;
@@ -286,23 +292,24 @@ class _NewRecipeScreenState extends State<NewRecipeScreen> {
   }
 
   Future<void> confirmDiscard() async {
+    final l = AppLocalizations.of(context);
     final discard = await showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text("Descartar"),
-        content: Text("Segur que vols descartar la recepta?"),
+        title: Text(l.discard),
+        content: Text(l.confirmDiscard),
         actions: [
           TextButton(
             onPressed: () {
               Navigator.pop(context, false);
             },
-            child: Text("Continuar"),
+            child: Text(l.continueText),
           ),
           TextButton(
             onPressed: () {
               Navigator.pop(context, true);
             },
-            child: Text("Descartar"),
+            child: Text(l.discard),
           ),
         ],
       ),

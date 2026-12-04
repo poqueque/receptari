@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:provider/provider.dart';
 import 'package:receptari/firebase_options.dart';
+import 'package:receptari/l10n/app_localizations.dart';
 import 'package:receptari/providers/favorites_provider.dart';
 import 'package:receptari/providers/language_provider.dart';
 import 'package:receptari/screens/home_screen.dart';
@@ -51,17 +52,18 @@ class _SplashScreenState extends State<SplashScreen> {
   Future<void> init() async {
     await Preferences.instance.init();
     if (!mounted) return;
+    final l = AppLocalizations.of(context);
     context.read<LanguageProvider>().init();
-    status = "Inicialitzant base de dades...";
+    status = l.initializingDatabase;
     setState(() {});
     await Hive.initFlutter();
     await Hive.openBox('favorites');
     await Hive.openBox('cache');
     if (!mounted) return;
-    status = "Carregant favorits...";
+    status = l.loadingFavorites;
     setState(() {});
     context.read<FavoritesProvider>().init();
-    status = "Inicialitzant backend...";
+    status = l.initializingBackend;
     setState(() {});
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,

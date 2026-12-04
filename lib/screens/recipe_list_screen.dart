@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:receptari/l10n/app_localizations.dart';
 import 'package:receptari/models/category.dart';
 import 'package:receptari/models/recipe.dart';
 import 'package:receptari/providers/favorites_provider.dart';
@@ -59,10 +60,12 @@ class _RecipeListScreenState extends State<RecipeListScreen> {
       if (!mounted) return;
       debugPrint(e.toString());
       debugPrint(stackTrace.toString());
+      final l = AppLocalizations.of(context);
+
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text("No s'han pogut carregar les receptes"),
-          action: SnackBarAction(label: "Reintentar", onPressed: loadRecipes),
+          content: Text(l.recipesLoadError),
+          action: SnackBarAction(label: l.retry, onPressed: loadRecipes),
         ),
       );
     }
@@ -76,13 +79,11 @@ class _RecipeListScreenState extends State<RecipeListScreen> {
       return await recipeRepository.getCategories();
     } catch (e) {
       if (!mounted) return [];
+      final l = AppLocalizations.of(context);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text("No s'han pogut carregar les categories"),
-          action: SnackBarAction(
-            label: "Reintentar",
-            onPressed: loadCategories,
-          ),
+          content: Text(l.categoriesLoadError),
+          action: SnackBarAction(label: l.retry, onPressed: loadCategories),
         ),
       );
     }
@@ -93,13 +94,14 @@ class _RecipeListScreenState extends State<RecipeListScreen> {
   Widget build(BuildContext context) {
     final List<Recipe> filteredRecipes = apiRecipes.toList();
     final favorites = context.watch<FavoritesProvider>().favorites;
+    final l = AppLocalizations.of(context);
 
     return Scaffold(
       appBar: AppBar(
         title: Text("Receptari"),
         actions: [
           IconButton(
-            tooltip: "Filtrar per categoria",
+            tooltip: l.filterByCategory,
             onPressed: showFilters,
             icon: Badge(
               backgroundColor: AppStyles.onPrimary,
@@ -109,7 +111,7 @@ class _RecipeListScreenState extends State<RecipeListScreen> {
             ),
           ),
           Semantics(
-            label: "Receptes favorites",
+            label: l.favoriteCount,
             child: Padding(
               padding: const EdgeInsets.all(8),
               child: Stack(
@@ -143,12 +145,12 @@ class _RecipeListScreenState extends State<RecipeListScreen> {
                 setState(() {});
               },
               decoration: InputDecoration(
-                hintText: 'Cerca una recepta',
+                hintText: l.searchHint,
                 prefixIcon: Icon(Icons.search),
                 suffixIcon: query.isEmpty
                     ? null
                     : IconButton(
-                        tooltip: "Esborrar la cerca",
+                        tooltip: l.clearSearch,
                         icon: Icon(Icons.close),
                         onPressed: clearSearch,
                       ),
@@ -163,7 +165,7 @@ class _RecipeListScreenState extends State<RecipeListScreen> {
                 ? Center(
                     child: EmptyState(
                       icon: Icons.restaurant,
-                      message: "No s'han trobat receptes",
+                      message: l.noRecipesFound,
                     ),
                   )
                 : RecipeGrid(filteredRecipes: filteredRecipes),
@@ -174,54 +176,60 @@ class _RecipeListScreenState extends State<RecipeListScreen> {
   }
 
   void showFilters() {
+    final l = AppLocalizations.of(context);
     showModalBottomSheet(
       context: context,
       builder: (context) => Padding(
         padding: const EdgeInsets.all(8.0),
-        child: Column(
-          mainAxisSize: .min,
-          crossAxisAlignment: .stretch,
-          children: [
-            AppStyles.mediumSeparator,
-            Text("Sel·lecciona una categoria", style: AppStyles.cardTitle),
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Column(
+              mainAxisSize: .min,
+              crossAxisAlignment: .stretch,
+              children: [
+                AppStyles.mediumSeparator,
+                Text(l.filterByCategory, style: AppStyles.cardTitle),
 
-            FutureBuilder<List<Category>>(
-              future: categoriesFuture,
-              builder: (context, snapshot) {
-                if (snapshot.hasError) {
-                  return Center(
-                    child: Text("No s'han pogut carregar les categories"),
-                  );
-                }
-                if (!snapshot.hasData) {
-                  return Center(child: CircularProgressIndicator());
-                }
-                final categories = snapshot.data!;
-                if (categories.isEmpty) {
-                  return Text("No hi ha categories");
-                }
-                return Wrap(
-                  children: [
-                    for (final category in categories)
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 8),
-                        child: ChoiceChip(
-                          selected: selectedCategory == category.id,
-                          onSelected: (isSelected) async {
-                            selectedCategory = isSelected ? category.id : null;
-                            preferences.category = selectedCategory;
-                            Navigator.pop(context);
-                            await loadRecipes();
-                            setState(() {});
-                          },
-                          label: Text(category.name),
-                        ),
-                      ),
-                  ],
-                );
-              },
+                FutureBuilder<List<Category>>(
+                  future: categoriesFuture,
+                  builder: (context, snapshot) {
+                    if (snapshot.hasError) {
+                      return Center(child: Text(l.categoriesLoadError));
+                    }
+                    if (!snapshot.hasData) {
+                      return Center(child: CircularProgressIndicator());
+                    }
+                    final categories = snapshot.data!;
+                    if (categories.isEmpty) {
+                      return Text("No hi ha categories");
+                    }
+                    return Wrap(
+                      children: [
+                        for (final category in categories)
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 8),
+                            child: ChoiceChip(
+                              selected: selectedCategory == category.id,
+                              onSelected: (isSelected) async {
+                                selectedCategory = isSelected
+                                    ? category.id
+                                    : null;
+                                preferences.category = selectedCategory;
+                                Navigator.pop(context);
+                                await loadRecipes();
+                                setState(() {});
+                              },
+                              label: Text(category.name),
+                            ),
+                          ),
+                      ],
+                    );
+                  },
+                ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );

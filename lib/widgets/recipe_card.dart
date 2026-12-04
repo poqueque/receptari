@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:receptari/l10n/app_localizations.dart';
 import 'package:receptari/models/recipe.dart';
 import 'package:receptari/providers/favorites_provider.dart';
 import 'package:receptari/styles/app_styles.dart';
@@ -12,20 +13,18 @@ class RecipeCard extends StatelessWidget {
   final Function() onTap;
 
   void toggleFavorite(BuildContext context, Recipe recipe) {
+    final l = AppLocalizations.of(context);
     final favoritesProvider = context.read<FavoritesProvider>();
     final favorites = favoritesProvider.favorites;
     if (favorites.contains(recipe)) {
       favoritesProvider.remove(recipe);
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(
-            "Has tret ${recipe.title} de "
-            "les favorites",
-          ),
+          content: Text(l.favoriteRemoved(recipe.title)),
           persist: false,
           duration: Duration(seconds: 3),
           action: SnackBarAction(
-            label: 'Desfer',
+            label: l.undo,
             onPressed: () {
               favoritesProvider.add(recipe);
             },
@@ -42,6 +41,7 @@ class RecipeCard extends StatelessWidget {
     final isFavorite = context.watch<FavoritesProvider>().favorites.contains(
       recipe,
     );
+    final l = AppLocalizations.of(context);
 
     return Card(
       clipBehavior: .antiAlias,
@@ -73,9 +73,7 @@ class RecipeCard extends StatelessWidget {
                       text: '${recipe.minutes} min.',
                     ),
                     IconButton(
-                      tooltip: isFavorite
-                          ? "Treure de favorites"
-                          : "Afegir a favorites",
+                      tooltip: isFavorite ? l.removeFavorite : l.addFavorite,
                       onPressed: () => toggleFavorite(context, recipe),
                       icon: Icon(
                         isFavorite ? Icons.favorite : Icons.favorite_border,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:receptari/models/recipe.dart';
+import 'package:receptari/l10n/app_localizations.dart';
 import 'package:receptari/repositories/firebase_recipe_repository.dart';
 import 'package:receptari/repositories/recipe_repository.dart';
 import 'package:receptari/screens/new_recipe_screen.dart';
@@ -25,8 +26,9 @@ class _MyRecipesScreenState extends State<MyRecipesScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text("Les meves receptes")),
+      appBar: AppBar(title: Text(l.mine)),
       floatingActionButton: FloatingActionButton(
         onPressed: newRecipe,
         child: Icon(Icons.add),
@@ -38,7 +40,7 @@ class _MyRecipesScreenState extends State<MyRecipesScreen> {
             if (snapshot.hasError) {
               return EmptyState(
                 icon: Icons.error,
-                message: "No s'han pogut carregar les receptes",
+                message: l.recipesLoadError,
               );
             }
             if (!snapshot.hasData) {
@@ -47,11 +49,11 @@ class _MyRecipesScreenState extends State<MyRecipesScreen> {
             final List<Recipe> recipes = snapshot.data!;
             if (recipes.isEmpty) {
               return EmptyState(
-                message: "Encara no has creat cap recepta",
+                message: l.noMyRecipes,
                 icon: Icons.menu_book_outlined,
                 action: ElevatedButton(
                   onPressed: newRecipe,
-                  child: Text("Crear Recepta"),
+                  child: Text(l.createRecipe),
                 ),
               );
             } else {

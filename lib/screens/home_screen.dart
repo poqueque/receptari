@@ -17,25 +17,26 @@ class _HomeScreenState extends State<HomeScreen> {
   int selectedIndex = 0;
 
   Future<void> confirmClearFavorites() async {
+    final l = AppLocalizations.of(context);
     final favoritesProvider = context.read<FavoritesProvider>();
     final confirmed = await showDialog<bool>(
       context: context,
       barrierDismissible: false,
       builder: (context) => AlertDialog(
-        title: Text("Treure de favorits"),
-        content: Text("Segur que vols esborrar la recepta de favorits?"),
+        title: Text(l.clearFavorites),
+        content: Text(l.clearFavoritesQuestion),
         actions: [
           TextButton(
             onPressed: () {
               Navigator.pop(context, false);
             },
-            child: Text("CANCEL·LAR"),
+            child: Text(l.cancel),
           ),
           TextButton(
             onPressed: () {
               Navigator.pop(context, true);
             },
-            child: Text("CONFIRMAR"),
+            child: Text(l.clear),
           ),
         ],
       ),

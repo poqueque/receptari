@@ -112,7 +112,7 @@ abstract class AppLocalizations {
   /// **'Favorites'**
   String get favorites;
 
-  /// No description provided for @mine.
+  /// Pestanya amb les receptes que ha creat l'usuari
   ///
   /// In ca, this message translates to:
   /// **'Les meves'**
@@ -166,11 +166,29 @@ abstract class AppLocalizations {
   /// **'{minutes} min'**
   String duration(int minutes);
 
+  /// No description provided for @servingsTitle.
+  ///
+  /// In ca, this message translates to:
+  /// **'Racions'**
+  String get servingsTitle;
+
   /// No description provided for @servings.
   ///
   /// In ca, this message translates to:
   /// **'{count, plural, =1{1 persona} other{{count} persones}}'**
   String servings(int count);
+
+  /// No description provided for @favoriteRemoved.
+  ///
+  /// In ca, this message translates to:
+  /// **'Has tret {title} de les favorites'**
+  String favoriteRemoved(String title);
+
+  /// No description provided for @undo.
+  ///
+  /// In ca, this message translates to:
+  /// **'Desfer'**
+  String get undo;
 
   /// No description provided for @language.
   ///
@@ -195,6 +213,240 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'Tancar la sessió'**
   String get signOut;
+
+  /// No description provided for @recipesLoadError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'han pogut carregar les receptes'**
+  String get recipesLoadError;
+
+  /// No description provided for @retry.
+  ///
+  /// In ca, this message translates to:
+  /// **'Reintentar'**
+  String get retry;
+
+  /// No description provided for @filterByCategory.
+  ///
+  /// In ca, this message translates to:
+  /// **'Filtrar per categoria'**
+  String get filterByCategory;
+
+  /// Text per al lector de pantalla del comptador de favorites
+  ///
+  /// In ca, this message translates to:
+  /// **'Receptes favorites'**
+  String get favoriteCount;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In ca, this message translates to:
+  /// **'Cerca una recepta o un ingredient'**
+  String get searchHint;
+
+  /// No description provided for @clearSearch.
+  ///
+  /// In ca, this message translates to:
+  /// **'Esborrar la cerca'**
+  String get clearSearch;
+
+  /// No description provided for @noRecipesFound.
+  ///
+  /// In ca, this message translates to:
+  /// **'No hem trobat cap recepta'**
+  String get noRecipesFound;
+
+  /// No description provided for @categories.
+  ///
+  /// In ca, this message translates to:
+  /// **'Categories'**
+  String get categories;
+
+  /// No description provided for @categoriesLoadError.
+  ///
+  /// In ca, this message translates to:
+  /// **'No s\'han pogut carregar les categories'**
+  String get categoriesLoadError;
+
+  /// No description provided for @clearFavorites.
+  ///
+  /// In ca, this message translates to:
+  /// **'Buidar les favorites'**
+  String get clearFavorites;
+
+  /// No description provided for @clearFavoritesQuestion.
+  ///
+  /// In ca, this message translates to:
+  /// **'Vols treure totes les receptes de les favorites?'**
+  String get clearFavoritesQuestion;
+
+  /// No description provided for @cancel.
+  ///
+  /// In ca, this message translates to:
+  /// **'CANCEL·LAR'**
+  String get cancel;
+
+  /// Botó del diàleg que treu totes les receptes de les favorites
+  ///
+  /// In ca, this message translates to:
+  /// **'BUIDAR'**
+  String get clear;
+
+  /// No description provided for @noFavorites.
+  ///
+  /// In ca, this message translates to:
+  /// **'Encara no tens cap recepta favorita'**
+  String get noFavorites;
+
+  /// No description provided for @myRecipes.
+  ///
+  /// In ca, this message translates to:
+  /// **'Les meves receptes'**
+  String get myRecipes;
+
+  /// No description provided for @newRecipe.
+  ///
+  /// In ca, this message translates to:
+  /// **'Nova recepta'**
+  String get newRecipe;
+
+  /// No description provided for @noMyRecipes.
+  ///
+  /// In ca, this message translates to:
+  /// **'Encara no has creat cap recepta'**
+  String get noMyRecipes;
+
+  /// No description provided for @createRecipe.
+  ///
+  /// In ca, this message translates to:
+  /// **'Crear una recepta'**
+  String get createRecipe;
+
+  /// No description provided for @pickPhoto.
+  ///
+  /// In ca, this message translates to:
+  /// **'Escollir una foto'**
+  String get pickPhoto;
+
+  /// Missatge d'error quan el títol de la recepta està buit
+  ///
+  /// In ca, this message translates to:
+  /// **'El títol no pot estar buit'**
+  String get errorEmptyTitle;
+
+  /// Missatge d'error quan el títol de la recepta és massa curt
+  ///
+  /// In ca, this message translates to:
+  /// **'El títol és massa curt. Com a mínim ha de tenir 3 caracters'**
+  String get errorShortTitle;
+
+  /// No description provided for @errorEmptyCategory.
+  ///
+  /// In ca, this message translates to:
+  /// **'Has de seleccionar una categoria'**
+  String get errorEmptyCategory;
+
+  /// No description provided for @description.
+  ///
+  /// In ca, this message translates to:
+  /// **'Descripció'**
+  String get description;
+
+  /// No description provided for @minutes.
+  ///
+  /// In ca, this message translates to:
+  /// **'Minuts'**
+  String get minutes;
+
+  /// No description provided for @helperIngredient.
+  ///
+  /// In ca, this message translates to:
+  /// **'Un ingredient per línia'**
+  String get helperIngredient;
+
+  /// No description provided for @errorEmptyIngredients.
+  ///
+  /// In ca, this message translates to:
+  /// **'Has d\'introduïr al menys un ingredient'**
+  String get errorEmptyIngredients;
+
+  /// No description provided for @helperStep.
+  ///
+  /// In ca, this message translates to:
+  /// **'Un pas a cada línia'**
+  String get helperStep;
+
+  /// No description provided for @errorEmptySteps.
+  ///
+  /// In ca, this message translates to:
+  /// **'Has d\'introduïr al menys un pas'**
+  String get errorEmptySteps;
+
+  /// No description provided for @save.
+  ///
+  /// In ca, this message translates to:
+  /// **'Guardar'**
+  String get save;
+
+  /// No description provided for @recipeSaved.
+  ///
+  /// In ca, this message translates to:
+  /// **'Recepta guardada'**
+  String get recipeSaved;
+
+  /// No description provided for @errorSavingRecipe.
+  ///
+  /// In ca, this message translates to:
+  /// **'Error guardant la recepta'**
+  String get errorSavingRecipe;
+
+  /// No description provided for @discard.
+  ///
+  /// In ca, this message translates to:
+  /// **'Descartar'**
+  String get discard;
+
+  /// No description provided for @confirmDiscard.
+  ///
+  /// In ca, this message translates to:
+  /// **'Segur que vols descartar la recepta?'**
+  String get confirmDiscard;
+
+  /// No description provided for @continueText.
+  ///
+  /// In ca, this message translates to:
+  /// **'Continuar'**
+  String get continueText;
+
+  /// No description provided for @errorNotNumber.
+  ///
+  /// In ca, this message translates to:
+  /// **'El valor introduït no és un número'**
+  String get errorNotNumber;
+
+  /// No description provided for @errorBetween.
+  ///
+  /// In ca, this message translates to:
+  /// **'El valor introduït ha d\'estar entre {min} i {max}'**
+  String errorBetween(int min, int max);
+
+  /// No description provided for @initializingDatabase.
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicialitzant base de dades...'**
+  String get initializingDatabase;
+
+  /// No description provided for @loadingFavorites.
+  ///
+  /// In ca, this message translates to:
+  /// **'Carregant favorits...'**
+  String get loadingFavorites;
+
+  /// No description provided for @initializingBackend.
+  ///
+  /// In ca, this message translates to:
+  /// **'Inicialitzant backend...'**
+  String get initializingBackend;
 }
 
 class _AppLocalizationsDelegate

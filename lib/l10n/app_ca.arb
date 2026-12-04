@@ -24,6 +24,7 @@
             }
         }
     },
+    "servingsTitle": "Racions",
     "servings": "{count, plural, =1{1 persona} other{{count} persones}}",
     "@servings": {
         "placeholders": {
@@ -32,9 +33,78 @@
             }
         }
     },
+    "favoriteRemoved": "Has tret {title} de les favorites",
+    "@favoriteRemoved": {
+        "placeholders": {
+            "title": {
+                "type": "String"
+            }
+        }
+    },
+    "undo": "Desfer",
     "language": "Idioma",
     "systemLanguage": "Idioma del sistema",
     "about": "Sobre el Receptari",
     "signOut": "Tancar la sessió",
-    "recipesLoadError": "No s'han pogut carregar les receptes"
+    "recipesLoadError": "No s'han pogut carregar les receptes",
+    "retry": "Reintentar",
+    "filterByCategory": "Filtrar per categoria",
+    "favoriteCount": "Receptes favorites",
+    "@favoriteCount": {
+        "description": "Text per al lector de pantalla del comptador de favorites"
+    },
+    "searchHint": "Cerca una recepta o un ingredient",
+    "clearSearch": "Esborrar la cerca",
+    "noRecipesFound": "No hem trobat cap recepta",
+    "categories": "Categories",
+    "categoriesLoadError": "No s'han pogut carregar les categories",
+    "clearFavorites": "Buidar les favorites",
+    "clearFavoritesQuestion": "Vols treure totes les receptes de les favorites?",
+    "cancel": "CANCEL·LAR",
+    "clear": "BUIDAR",
+    "@clear": {
+        "description": "Botó del diàleg que treu totes les receptes de les favorites"
+    },
+    "noFavorites": "Encara no tens cap recepta favorita",
+    "myRecipes": "Les meves receptes",
+    "newRecipe": "Nova recepta",
+    "noMyRecipes": "Encara no has creat cap recepta",
+    "createRecipe": "Crear una recepta",
+    "pickPhoto": "Escollir una foto",
+    "errorEmptyTitle": "El títol no pot estar buit",
+    "@errorEmptyTitle": {
+        "description": "Missatge d'error quan el títol de la recepta està buit"
+    },
+    "errorShortTitle": "El títol és massa curt. Com a mínim ha de tenir 3 caracters",
+    "@errorShortTitle": {
+        "description": "Missatge d'error quan el títol de la recepta és massa curt"
+    },
+    "errorEmptyCategory": "Has de seleccionar una categoria",
+    "description": "Descripció",
+    "minutes": "Minuts",
+    "helperIngredient": "Un ingredient per línia",
+    "errorEmptyIngredients": "Has d'introduïr al menys un ingredient",
+    "helperStep": "Un pas a cada línia",
+    "errorEmptySteps": "Has d'introduïr al menys un pas",
+    "save": "Guardar",
+    "recipeSaved": "Recepta guardada",
+    "errorSavingRecipe": "Error guardant la recepta",
+    "discard": "Descartar",
+    "confirmDiscard": "Segur que vols descartar la recepta?",
+    "continueText": "Continuar",
+    "errorNotNumber": "El valor introduït no és un número",
+    "errorBetween": "El valor introduït ha d'estar entre {min} i {max}",
+    "@errorBetween": {
+        "placeholders": {
+            "min": {
+                "type": "int"
+            },
+            "max": {
+                "type": "int"
+            }
+        }
+    },
+    "initializingDatabase": "Inicialitzant base de dades...",
+    "loadingFavorites": "Carregant favorits...",
+    "initializingBackend": "Inicialitzant backend..."
 }
