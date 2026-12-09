@@ -57,5 +57,6 @@
     "errorNotNumber": "El valor debe ser un número",
     "initializingDatabase": "Inicializando base de datos...",
     "loadingFavorites": "Cargando favoritas...",
-    "initializingBackend": "Inicializando backend..."
+    "initializingBackend": "Inicializando backend...",
+    "newRecipeAlerts": "Avisos de recetas nuevas"
 }

@@ -199,4 +199,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get initializingBackend => 'Inicializando backend...';
+
+  @override
+  String get newRecipeAlerts => 'Avisos de recetas nuevas';
 }

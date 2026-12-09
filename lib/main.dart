@@ -6,6 +6,7 @@ import 'package:receptari/l10n/app_localizations.dart';
 import 'package:receptari/providers/favorites_provider.dart';
 import 'package:receptari/providers/language_provider.dart';
 import 'package:receptari/screens/splash_screen.dart';
+import 'package:receptari/services/notifications.dart';
 import 'package:receptari/styles/app_styles.dart';
 
 void main() {
@@ -40,6 +41,7 @@ class RecipeApp extends StatelessWidget {
   Widget build(BuildContext context) {
     final language = context.watch<LanguageProvider>().language;
     return MaterialApp(
+      navigatorKey: NotificationService.instance.navigatorKey,
       theme: ThemeData(
         fontFamily: GoogleFonts.lexend().fontFamily,
         appBarTheme: AppBarTheme(

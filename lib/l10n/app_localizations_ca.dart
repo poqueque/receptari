@@ -198,4 +198,7 @@ class AppLocalizationsCa extends AppLocalizations {
 
   @override
   String get initializingBackend => 'Inicialitzant backend...';
+
+  @override
+  String get newRecipeAlerts => 'Avisos de receptes noves';
 }

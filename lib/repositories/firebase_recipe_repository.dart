@@ -93,4 +93,10 @@ class FirebaseRecipeRepository extends RecipeRepository {
     await ref.putFile(File(path));
     return ref.getDownloadURL();
   }
+
+  @override
+  Future<Recipe> getRecipeSummary(int id) async {
+    final doc = await FirebaseFirestore.instance.collection('recipes').doc('$id').get();
+    return Recipe.fromJson(doc.data()!);
+  }
 }

@@ -10,4 +10,5 @@ abstract class RecipeRepository {
   Future<List<Recipe>> getMyRecipes();
   Future<void> addRecipe(RecipeDetail recipeDetail, String categoryId);
   Future<String> uploadPhoto(String path, int recipeId);
+  Future<Recipe> getRecipeSummary(int id);
 }

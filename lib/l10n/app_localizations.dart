@@ -447,6 +447,12 @@ abstract class AppLocalizations {
   /// In ca, this message translates to:
   /// **'Inicialitzant backend...'**
   String get initializingBackend;
+
+  /// No description provided for @newRecipeAlerts.
+  ///
+  /// In ca, this message translates to:
+  /// **'Avisos de receptes noves'**
+  String get newRecipeAlerts;
 }
 
 class _AppLocalizationsDelegate

@@ -33,4 +33,10 @@ class Preferences {
       prefs.setString('language', language);
     }
   }
+
+  bool get newRecipeMessages => prefs.getBool('new_recipe_messages') ?? false;
+
+  set newRecipeMessages(bool newRecipeMessages) {
+    prefs.setBool('new_recipe_messages', newRecipeMessages);
+  }
 }

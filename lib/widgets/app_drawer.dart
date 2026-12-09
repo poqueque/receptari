@@ -5,11 +5,18 @@ import 'package:receptari/l10n/app_localizations.dart';
 import 'package:receptari/providers/language_provider.dart';
 import 'package:receptari/screens/about_screen.dart';
 import 'package:receptari/screens/splash_screen.dart';
+import 'package:receptari/services/notifications.dart';
+import 'package:receptari/services/preferences.dart';
 import 'package:receptari/styles/app_styles.dart';
 
-class AppDrawer extends StatelessWidget {
+class AppDrawer extends StatefulWidget {
   const new({super.key});
 
+  @override
+  State<AppDrawer> createState() => _AppDrawerState();
+}
+
+class _AppDrawerState extends State<AppDrawer> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
@@ -47,6 +54,13 @@ class AppDrawer extends StatelessWidget {
               showLanguages(context);
             },
           ),
+          SwitchListTile(
+            value: Preferences.instance.newRecipeMessages,
+            secondary: Icon(Icons.notifications_outlined),
+            title: Text(l.newRecipeAlerts),
+            onChanged: changeNewRecipes,
+          ),
+
           ListTile(
             leading: Icon(Icons.logout),
             title: Text(l.signOut),
@@ -111,36 +125,14 @@ class AppDrawer extends StatelessWidget {
     );
   }
 
-  // Future<void> importRecipes() async {
-  //   final apiRepositori = ApiRecipeRepository();
-  //   final firestore = FirebaseFirestore.instance;
-  //   final categories = await apiRepositori.getCategories();
-
-  //   for (final category in categories) {
-  //     firestore
-  //         .collection('categories')
-  //         .doc(category.id)
-  //         .set(category.toJson());
-  //     final recipes = await apiRepositori.getRecipes('', category.id);
-  //     for (final recipe in recipes) {
-  //       final RecipeDetail detail = await apiRepositori.getRecipe(recipe.id);
-  //       var searchText = detail.title;
-  //       for (final ingredient in detail.ingredients) {
-  //         searchText += " ${ingredient.name}";
-  //       }
-  //       searchText = removeDiacritics(searchText.toLowerCase());
-  //       final List<String> words = searchText.split(' ');
-
-  //       firestore.collection('recipes').doc("${recipe.id}").set({
-  //         ...detail.toJson(),
-  //         'categoryId': category.id,
-  //         'thumbnailUrl': recipe.imageUrl,
-  //         'searchWords': words,
-  //       });
-  //       debugPrint('Importada receta: ${recipe.title}');
-  //     }
-  //   }
-
-  //   debugPrint("Importación finalizada");
-  // }
+  Future<void> changeNewRecipes(bool value) async {
+    if (value) {
+      bool success = await NotificationService.instance.subcribeNewRecipes();
+      if (success) Preferences.instance.newRecipeMessages = true;
+    } else {
+      await NotificationService.instance.unsubscribeNewRecipes();
+      Preferences.instance.newRecipeMessages = false;
+    }
+    setState(() {});
+  }
 }

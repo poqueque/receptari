@@ -106,5 +106,6 @@
     },
     "initializingDatabase": "Inicialitzant base de dades...",
     "loadingFavorites": "Carregant favorits...",
-    "initializingBackend": "Inicialitzant backend..."
+    "initializingBackend": "Inicialitzant backend...",
+    "newRecipeAlerts": "Avisos de receptes noves"
 }

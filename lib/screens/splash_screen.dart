@@ -1,5 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart' hide EmailAuthProvider;
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:firebase_ui_auth/firebase_ui_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
@@ -68,6 +69,8 @@ class _SplashScreenState extends State<SplashScreen> {
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
     );
+    final token = await FirebaseMessaging.instance.getToken();
+    debugPrint("Token FCM: $token");
     await NotificationService.instance.init();
     if (!mounted) return;
     //Miramos si el usario está loginado
@@ -102,5 +105,8 @@ class _SplashScreenState extends State<SplashScreen> {
       context,
       MaterialPageRoute(builder: (context) => HomeScreen()),
     );
+    NotificationService.instance.openInitialMessage();
   }
+
+
 }

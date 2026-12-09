@@ -69,4 +69,9 @@ class ApiRecipeRepository extends RecipeRepository {
   Future<String> uploadPhoto(String path, int recipeId) {
     throw UnimplementedError();
   }
+
+  @override
+  Future<Recipe> getRecipeSummary(int id) {
+    throw UnimplementedError();
+  }
 }
