@@ -4,6 +4,7 @@ import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:firebase_ui_auth/firebase_ui_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:provider/provider.dart';
 import 'package:receptari/firebase_options.dart';
 import 'package:receptari/l10n/app_localizations.dart';
@@ -23,6 +24,7 @@ class SplashScreen extends StatefulWidget {
 
 class _SplashScreenState extends State<SplashScreen> {
   String status = "Arrencant aplicació";
+  String version = "";
 
   @override
   void initState() {
@@ -39,9 +41,9 @@ class _SplashScreenState extends State<SplashScreen> {
           mainAxisAlignment: .center,
           spacing: 8,
           children: [
-            Icon(Icons.soup_kitchen, size: 128, color: AppStyles.onPrimary),
+            Image.asset('assets/icon/icon_foreground.png'),
             Text("Receptari", style: AppStyles.mainTitle),
-            Text("1.0.0", style: AppStyles.smallWhiteText),
+            Text(version, style: AppStyles.smallWhiteText),
             AppStyles.bigSeparator,
             Text(status, style: AppStyles.mediumWhiteText),
           ],
@@ -51,6 +53,9 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   Future<void> init() async {
+    final info = await PackageInfo.fromPlatform();
+    version = info.version;
+    setState(() {});
     await Preferences.instance.init();
     if (!mounted) return;
     final l = AppLocalizations.of(context);
@@ -107,6 +112,4 @@ class _SplashScreenState extends State<SplashScreen> {
     );
     NotificationService.instance.openInitialMessage();
   }
-
-
 }

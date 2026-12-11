@@ -1,8 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:receptari/styles/app_styles.dart';
 
-class AboutScreen extends StatelessWidget {
+class AboutScreen extends StatefulWidget {
   const new({super.key});
+
+  @override
+  State<AboutScreen> createState() => _AboutScreenState();
+}
+
+class _AboutScreenState extends State<AboutScreen> {
+  String version = "";
+
+  @override
+  void initState() {
+    super.initState();
+    init();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -15,12 +29,18 @@ class AboutScreen extends StatelessWidget {
           children: [
             Text("Receptari", style: AppStyles.sectionTitle),
             AppStyles.smallSeparator,
-            Text("Versió 1.0.0"),
+            Text("Versió $version"),
             AppStyles.mediumSeparator,
             Text("Les receptes i les fotos son de la XupXupAPI"),
           ],
         ),
       ),
     );
+  }
+
+  Future<void> init() async {
+    final info = await PackageInfo.fromPlatform();
+    version = info.version;
+    setState(() {});
   }
 }
